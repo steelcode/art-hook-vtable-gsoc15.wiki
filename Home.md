@@ -1,4 +1,4 @@
-This project is developed under the GSoC program and with the partnership of Honeynet.
+This project is developed under the [GSoC program](https://www.google-melange.com/gsoc/project/details/google/gsoc2015/vaioco/5741031244955648) and with the supervision of the [Honeynet project](https://www.honeynet.org/node/1213).
 
 ART is the new Android application runtime. It is based on Ahead-of-time approach, instead of Just-in-Time approach used by Dalvik Virtual Machine. 
 From the Android version 4.4.4 users can switch to ART runtime, from the lollipop version it is the default runtime.
@@ -13,12 +13,9 @@ This approach can be used on the Android emulator and on a real-world device as 
 ## Getting started
 All the info you need to know before to start the journey are described in the [[getting started]] page.
 
-## Introduction
-please refer to the following pages:
 
-* [Intro to ART](asd)
-* [ART - JNI internals](asd)
-* [ART - vtable hooking](asd)
+
+
 
 ## How to use
 in order to use this tool, you need to through the following steps:
@@ -37,5 +34,6 @@ in order to use this tool, you need to through the following steps:
 ## How it works
 Please refer to to following pages:
 
-* asd
-* asd
+* [Intro](https://steelcode.github.io/2015/06/21/android-art-internals---1/)
+* [ART - internals](http://steelcode.github.io/2015/06/21/android-art-internals---classes-and-methods---2/)
+* [ART - vtable hooking](https://steelcode.github.io/android/2015/06/21/art-hooking-vtable-for-fun-and-profit/)
