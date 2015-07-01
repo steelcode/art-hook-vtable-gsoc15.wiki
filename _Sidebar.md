@@ -1,3 +1,3 @@
 * [[Home]]
 * [[getting started]]
-* [[intro]]
+* [[introduction]]
