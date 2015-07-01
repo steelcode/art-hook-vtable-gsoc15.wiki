@@ -52,9 +52,6 @@ public static FileOutputStream openFileOutput(Object o, String s, int i) {
 ```
 The patch code must be compiled as DEX file, it will be loaded at runtime from the library.  
 
-To follow this DEMO presentation you can find the an DEX file at "examples/target.dex" which containts the above Java code. The source code is available at this [repo]().  
-All the logs are tagged with "ARTvtablehook" string.
-
 ### hooking engine
 
 + fun and profit
@@ -77,4 +74,4 @@ in order to use this tool, you need to through the following steps:
 5. run *hijack* binary to inject the shared library into the target process memory. it will start the hooking engine.
 
 
-## (asd)[[gsocdemo]]
+## !! [[gsocdemo]] !!
