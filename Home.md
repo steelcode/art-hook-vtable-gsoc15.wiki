@@ -23,8 +23,8 @@ in order to use this tool, you need to through the following steps:
 2. push the files to the device/emulator using the script *pusher.sh*
 3. push the DEX file which contains the Java patch code using the script *push_dex*
 4. connect to the device using ADB
-    4.1 asd
-    4.2 asd
+    4. asd
+    4. asd
 
 
 asd
