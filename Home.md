@@ -11,10 +11,7 @@ At the following [link](https://steelcode.github.io) you can find more technical
 This approach can be used on the Android emulator and on a real-world device as well.
 
 ## Getting started
-All the info you need to know before to start the journey are described in the [[getting started]] page.
-
-
-
+All the info you need to know before starting the ART-journey are described inside the [[getting started]] page.
 
 
 ## How to use
@@ -30,9 +27,8 @@ in order to use this tool, you need to through the following steps:
 5. use ps to identify the target process PID
 6. run *hijack* binary to inject the shared library into the target process memory. it will start the hooking engine.
 
-
 ## How it works
-Please refer to to following pages:
+Please refer to the following pages:
 
 * [Intro](https://steelcode.github.io/2015/06/21/android-art-internals---1/)
 * [ART - internals](http://steelcode.github.io/2015/06/21/android-art-internals---classes-and-methods---2/)
