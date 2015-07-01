@@ -7,4 +7,4 @@ This project implements an old technique (hacking vtable) against the new Androi
 The ART vtable is used for lookup a virtual-method inside a Java Class type, in order to implement things like polymorphism. At the following [link](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
 
 ## Getting started
-All the info you need to know before to start the journey are described [[getting started]]
+All the info you need to know before to start the journey are described (HERE)[[getting started]]
