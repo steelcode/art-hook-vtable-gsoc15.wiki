@@ -1,5 +1,7 @@
 ART is the new Android application runtime. It is based on Ahead-of-time approach, instead of Just-in-Time approach used by Dalvik Virtual Machine. 
 From the Android version 4.4.4 users can switch to ART runtime, from the lollipop version it is the default runtime.
 
-The applications are now compiled into native code, so when an application is installed the Android system calls the binary "dex2oat" in order to convert the DEX file into an OAT file (the new file format used by ART).
+The applications are now compiled into native code, so when an application is installed the Android system calls the binary "dex2oat" in order to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved into the dalvik-cache directory, and it will loaded as a dynamic object into the application virtual memory.
+
+
 
