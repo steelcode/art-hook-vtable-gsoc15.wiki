@@ -2,6 +2,8 @@
 
 **this is a beta version released for the gsoc mid-term evaluation**
 
+*please, first read [[getting started]] page!*
+
 To follow this demo you can find an example DEX file at "examples/target.dex" which containts the above Java code.  
 The source code is available at this [repo](https://github.com/steelcode/art-hook-bridge-gsoc15).  
 All the logs are tagged with "ARTvtablehook" string.
