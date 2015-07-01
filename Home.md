@@ -22,13 +22,13 @@ This toolkit is loaded as shared library into the target virtual memory using th
 
 In order to detour a virtual-method call, we need to define the alternative method (address) to call (the _patch code_). This toolkit permits to define the patch code using the Java programming language, it will be loaded (using the system class loader) at runtime as DEX file.  
 
-There are two examples hook defined in the code, against the **getDeviceId** and **openFileOutput** methods.
+There are two examples hook defined in the code, against the **getDeviceId** and **openFileOutput** API methods.
 
 The following paragraphs describe how the hooking engine works
 
 ### java patch code definition
 
-The following code define two *patch methods*. Each patch function must have as first argument an Object, it represent the **this** Object (we are intercepting virtual-methods call). In order to respect the correct semantic  execution of the targer process under intrumentation, the toolkit permits to call the original method implementation from the Java world using the JNI facilities.  
+The following code define two *patch methods*. Each patch function must have as first argument an Object, it represent the **this** Object (we are intercepting virtual-methods call). The toolkit permits to call the original method implementation from the Java world using the JNI facilities.  
 The following method *callOriginalMethod* has a native implementation inside the toolkit.
 
 ```
@@ -49,7 +49,7 @@ public static FileOutputStream openFileOutput(Object o, String s, int i) {
 ```
 The patch code must be compiled as DEX file, it will be loaded at runtime from the library.  
 
-To following this DEMO presentation you can find the example DEX file at "examples/target.dex". The source code is available at this [repo]().  
+To follow this DEMO presentation you can find the an DEX file at "examples/target.dex" which containts the above Java code. The source code is available at this [repo]().  
 All the logs are tagged with "ARTHOOKDEMO" string.
 
 ### hooking engine
