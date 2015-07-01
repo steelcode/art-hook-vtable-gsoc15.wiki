@@ -17,6 +17,9 @@ please refer to the following pages:
 * [ART - vtable hooking](asd)
 
 ## How to use
-in order to use this tool, you need to through the following steps
+in order to use this tool, you need to through the following steps:
+
 1. asd
 2. asd
+
+asd
