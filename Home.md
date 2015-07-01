@@ -23,9 +23,9 @@ in order to use this tool, you need to through the following steps:
 2. push the files to the device/emulator using the script *pusher.sh*
 3. push the DEX file which contains the Java patch code using the script *push_dex*
 4. connect to the device using ADB, and run the script to prepare the environment:
-    4. cd /data/local/tmp
-    4. chmod 777 init.sh
-    4. sh init.sh
+    4. `cd /data/local/tmp`
+    4. `chmod 777 init.sh`
+    4. `sh init.sh`
 5. identify using ps the PID of the target process
 6. run *hijack* binary to inject the shared library into the target process memory. it will start the hooking engine.
 
