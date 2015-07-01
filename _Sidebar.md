@@ -1,1 +1,1 @@
-* [Home](http://www.google.it)
+* [[Home]]
