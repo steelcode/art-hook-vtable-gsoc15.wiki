@@ -52,9 +52,7 @@ public static FileOutputStream openFileOutput(Object o, String s, int i) {
 ```
 The patch code must be compiled as DEX file, it will be loaded at runtime from the library.  
 
-### hooking engine
-
-+ fun and profit
+### vtable hooking for fun and profit
 
 * [Intro](https://steelcode.github.io/2015/06/21/android-art-internals---1/)
 * [ART - internals](http://steelcode.github.io/2015/06/21/android-art-internals---classes-and-methods---2/)

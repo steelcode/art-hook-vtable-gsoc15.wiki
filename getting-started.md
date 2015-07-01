@@ -6,3 +6,5 @@ This repository includes the *hijack* source code taken from the [ADBI](https://
 
 Android NDK is required to compile the native code into a shared library. Please add the NDK into your *$PATH*.  
 The Android SDK is required too, add it to your *$PATH*.
+
+ADBI and this toolkit must have the same root directory, otherwise you will see strange compilation error. (ADBI static library is accessed using a relative path)
