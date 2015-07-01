@@ -15,3 +15,8 @@ please refer to the following pages:
 * [Intro to ART](asd)
 * [ART - JNI internals](asd)
 * [ART - vtable hooking](asd)
+
+## How to use
+in order to use this tool, you need to through the following steps
+1. asd
+2. asd
