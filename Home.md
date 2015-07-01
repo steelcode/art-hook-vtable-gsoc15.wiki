@@ -1,12 +1,14 @@
+This project is developed under the GSoC program and with the partnership of Honeynet.
+
 ART is the new Android application runtime. It is based on Ahead-of-time approach, instead of Just-in-Time approach used by Dalvik Virtual Machine. 
 From the Android version 4.4.4 users can switch to ART runtime, from the lollipop version it is the default runtime.
 
 The Android applications are now compiled into native code, so when an application is installed the Android system calls the binary "dex2oat" in order to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved into the dalvik-cache directory, and it will loaded as a dynamic object into the application virtual memory.
+  
+This project aims to implement an old technique (hacking vtable) against the new Android runtime ART. Tampering the vtable's pointer we can detour a call to a virtual-method. The ART vtable is used for lookup a virtual-method inside a Java Class type, in order to implement things like polymorphism.  
+At the following [link](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
 
-This project implements an old technique (hacking vtable) against the new Android runtime ART, tampering the vtable's pointer we can detour a call to a virtual-method.  
-The ART vtable is used for lookup a virtual-method inside a Java Class type, in order to implement things like polymorphism. At the following [link](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
-
-This approach can be used 
+This approach can be used on the Android emulator and on a real-world device as well.
 
 ## Getting started
 All the info you need to know before to start the journey are described in the [[getting started]] page.
