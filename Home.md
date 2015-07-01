@@ -11,6 +11,8 @@ The Android applications are compiled into native code, so when an application i
 This project aims to implement an old technique against the new Android runtime ART. Tampering the vtable's pointers we can detour calls to a virtual-methods. The ART vtable is used for lookup a virtual-method inside a Java Class type, in order to implement things like Java polymorphism.  
 At the following [link](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
 
+This toolkit includes the *hijack* source code taken from the [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner.
+
 [Test App repository](https://github.com/steelcode/TestingMalwareApp)
 
 [ART hook Java-bridge](https://github.com/steelcode/art-hook-bridge-gsoc15)
