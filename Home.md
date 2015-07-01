@@ -19,7 +19,8 @@ please refer to the following pages:
 ## How to use
 in order to use this tool, you need to through the following steps:
 
-1. asd
-2. asd
+1. compile the code running the script _build.sh_
+2. push the files to the device/emulator using the script *pusher.sh*
+3. push the DEX file which contains the Java patch code using the script 
 
 asd
