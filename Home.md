@@ -3,17 +3,18 @@ This project is developed under the [GSoC program](https://www.google-melange.co
 Simple and easy to use toolkit for intercept virtual-method calls under the Android ART runtime.  
 This toolkit can be used on the Android emulator and on a real-world device as well.
 
-ART is the new Android application runtime. It is based on Ahead-of-time approach, instead of Just-in-Time approach used by Dalvik Virtual Machine. 
+ART is the new Android application runtime. It is based on compilation Ahead-of-time, instead of Just-in-Time approach used by Dalvik Virtual Machine. 
 From the Android version 4.4.4 users can switch to ART runtime, from the lollipop version it is the default runtime.
 
-The Android applications are now compiled into native code, so when an application is installed the Android system calls the binary "dex2oat" in order to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved under the *dalvik-cache* directory and it will loaded as a dynamic object into the application virtual memory.
+The Android applications are compiled into native code, so when an application is installed the Android system calls the binary "dex2oat" in order to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved under the *dalvik-cache* directory and it will loaded as a dynamic object into the application virtual memory.
   
-This project aims to implement an old technique against the new Android runtime ART. Tampering the vtable's pointer we can detour a call to a virtual-method. The ART vtable is used for lookup a virtual-method inside a Java Class type, in order to implement things like polymorphism.
+This project aims to implement an old technique against the new Android runtime ART. Tampering the vtable's pointers we can detour calls to a virtual-methods. The ART vtable is used for lookup a virtual-method inside a Java Class type, in order to implement things like Java polymorphism.  
 At the following [link](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
 
 [Test App repository](https://github.com/steelcode/TestingMalwareApp)
 
 [ART hook Java-bridge](https://github.com/steelcode/art-hook-bridge-gsoc15)
+
 
 ## Getting started
 All the info you need to know before starting the ART-journey are described inside the [[getting started]] page.
@@ -31,7 +32,7 @@ The following paragraphs describe how the hooking engine works
 
 ### java patch code definition
 
-The following code define two *patch methods*. Each patch function must have as first argument an Object, it represent the **this** Object (we are intercepting virtual-methods call). The toolkit permits to call the original method implementation from the Java world using the JNI facilities.  
+The following code define two *patch methods*. Each patch function must have as first argument an Object, it represent the **this** Object (we are intercepting virtual-methods call), following by the original method's arguments. The toolkit permits to call the original method implementation from the Java world using the JNI facilities.  
 The following method *callOriginalMethod* has a native implementation inside the toolkit.
 
 ```
@@ -50,7 +51,8 @@ public static FileOutputStream openFileOutput(Object o, String s, int i) {
 }
 
 ```
-The patch code must be compiled as DEX file, it will be loaded at runtime from the library.  
+The patch code must be compiled as DEX file, it will be loaded at runtime from the library. The toolkit includes various Java bridge-to-native methods, defined in this [repository](https://github.com/steelcode/art-hook-bridge-gsoc15), these methods can be used by the analyst in his own patch code.
+
 
 ### vtable hooking for fun and profit
 
@@ -60,16 +62,5 @@ The patch code must be compiled as DEX file, it will be loaded at runtime from t
 
 
 ## How to use
-in order to use this tool, you need to through the following steps:
 
-1. compile the code running the script *build.sh* (use *clean.sh* to clean)
-2. push the files to the device/emulator using the script *pusher.sh*
-3. connect to the device using ADB, and run the *init.sh* script to prepare the environment:
-    3. `cd /data/local/tmp`
-    3. `chmod 777 init.sh`
-    3. `sh init.sh`
-4. use ps to identify the target process PID
-5. run *hijack* binary to inject the shared library into the target process memory. it will start the hooking engine.
-
-
-## !! [[gsocdemo]] !!
+# !! [[gsocdemo]] !!
