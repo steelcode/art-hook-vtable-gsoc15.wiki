@@ -1,59 +1,152 @@
 This project is developed under the [GSoC program](https://www.google-melange.com/gsoc/project/details/google/gsoc2015/vaioco/5741031244955648) and with the supervision of the [Honeynet project](https://www.honeynet.org/node/1213).  
 
-Simple and easy to use toolkit for intercept virtual-method calls under the Android ART runtime.  
-This toolkit can be used on the Android emulator and on a real-world device as well.
+## ARTDroid: Simple and easy to use framework to intercept virtual-method calls under the Android ART runtime.  
+This framework can be used on the Android emulator and on a real-world device as well.
 
 ART is the new Android application runtime. It is based on compilation Ahead-of-time, instead of Just-in-Time approach used by Dalvik Virtual Machine. 
 From the Android version 4.4.4 users can switch to ART runtime, from the lollipop version it is the default runtime.
 
-The Android applications are compiled into native code, so when an application is installed the Android system calls the binary "dex2oat" in order to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved under the *dalvik-cache* directory and it will loaded as a dynamic object into the application virtual memory.
+Using ART runtime Android applications are compiled into native code. When an application is installed the binary "dex2oat" is used to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved under the *dalvik-cache* directory and it will loaded as a dynamic object when the application is executed.
   
-This project aims to implement an old technique against the new Android runtime ART. Tampering the vtable's pointers we can detour calls to a virtual-methods. The ART vtable is used for lookup a virtual-method inside a Java Class type, in order to implement things like Java polymorphism.  
+This project aims to implement an old technique (vtable hijacking) against the new Android runtime ART. Tampering the ART vtable's pointers we can detour calls to virtual-methods. The ART vtable is used for lookup a virtual-method inside a Java Class type, in order to implement things like Java polymorphism.  
 At the following [link](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
 
-This toolkit includes the *hijack* source code taken from the [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner.
+ARTDroid includes as git-submodule the *hijack* source code taken from [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner.
 
 [Test App repository](https://github.com/steelcode/TestingMalwareApp)
 
-[ART hook Java-bridge](https://github.com/steelcode/art-hook-bridge-gsoc15)
+[ARTDroid demo](https://github.com/steelcode/art-hook-bridge-gsoc15)
 
 
-## Getting started
-All the info you need to know before starting the ART-journey are described inside the [[getting started]] page.
+## Getting started and dependencies
+All the info you need to know to run ARTDroid are described inside the [[getting started]] page.
 
 
 ## How it works
 
-This toolkit is loaded as shared library into the target virtual memory using the hijack injection tool.
 
-In order to detour a virtual-method call, we need to define the alternative method (address) to call (the _patch code_). This toolkit permits to define the patch code using the Java programming language, it will be loaded (using the system class loader) at runtime as DEX file.  
+### libarthook
 
-There are two examples hook defined in the code, against the **getDeviceId** and **openFileOutput** API methods.
+The library provides the hooking functionality, it is compiled as a static library (libarthook.a). In order to use the framework you need to include the static library in your code and compile producing a shared library. It must be injected inside the target process using the "hijack" tool. In "examples/arthook_demo" directory there is an example.
 
-The following paragraphs describe how the hooking engine works
+In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch code_). The framework permits to define the _patch code_ using the Java programming language, it will be loaded (using the system class loader) at runtime using a DEX file.  
+
+As demo, the DEX file "examples/classes.dex" contains the _patch code_ written in Java. It defines  **getDeviceId** and **openFileOutput** API methods.
+
+The following paragraphs describe how the hooking engine works:
 
 ### java patch code definition
 
-The following code define two *patch methods*. Each patch function must have as first argument an Object, it represent the **this** Object (we are intercepting virtual-methods call), following by the original method's arguments. The toolkit permits to call the original method implementation from the Java world using the JNI facilities.  
-The following method *callOriginalMethod* has a native implementation inside the toolkit.
+The following code define two *patch methods*. Each patch method must have as first argument an Object (it represent the reference to the **this** Object), following by the original method's arguments. The framework permits to call the original method implementation from the Java world using Java reflection.  
+
 
 ```
-public static native Object callOriginalMethod(String key, Object o, String s);
+public static String getDeviceId(Object thiz) {
+    String imeistring = "";
+    Log.d(TAG, "FAKE GETDEVICEID !!");
+    Log.d(TAG, "obj =: " + thiz.toString() + thiz.getClass().getName());
+    Method m = null;
+    try {
+        m = thiz.getClass().getMethod("getDeviceId", null);
+        imeistring = (String) m.invoke(thiz, null);
+        return imeistring + "!!!w00t!!!!";
+    } catch (Exception e) {
+        [...]
+    } 
+    
+}
 
-public static String getDeviceId(Object o) {
-    System.out.println("FAKE GETDEVICEID!!");
-    System.out.println("obj =: " + o.toString() + o.getClass().getName());
-    //return "w00t";
-    return callOriginalMethod(hooked_key, o, "unused") + "!!!w000t!!!!";
+public  static FileOutputStream openFileOutput(Object thiz, String s, int i) {
+    Log.d(TAG, "FAKE OPEN FILE OUTPUT name : " + s + " mode: " + i);
+    Log.d(TAG, "obj =: " + thiz.toString() + thiz.getClass().getName());
+    Method m = null;
+    FileOutputStream res = null;
+    try {
+        m = thiz.getClass().getMethod("openFileOutput",String.class, int.class);
+        res = (FileOutputStream) m.invoke(thiz,s,i);
+    } catch (Exception e) {
+		[...]	
+	}
+    return res;
 }
-public static FileOutputStream openFileOutput(Object o, String s, int i) {
-    System.out.println("FAKE OPEN FILE OUTPUT !!!!");
-    System.out.println("obj =: " + o.toString() + o.getClass().getName());
-    return (FileOutputStream) callOriginalMethod(hooked_key2, o, s);
-}
+```
+
+## How to use
+
+*please, first read [[getting started]] page!*
+
+The following are easy to follow step-by-step instructions for howto build and use ARTDroid.
+
+The are one example included in the library, it hooks "getDeviceID" and "openFileOutput" API methods. The included example _patch code_, provided as DEX file ("examples/classes.dex"), log the call arguments inside logcat and modify the value returned by "getDeviceID".
+
+There is an "all-in-one" script to automate the demo execution, 
+please run emu or connect the phone and type the following commands:
 
 ```
-The patch code must be compiled as DEX file, it will be loaded at runtime from the library. The toolkit includes various Java bridge-to-native methods, defined in this [repository](https://github.com/steelcode/art-hook-bridge-gsoc15), these methods can be used by the analyst in his own patch code.
+cd scripts
+bash rundemo.sh
+
+```
+The following are the steps executed by the above script.
+
+
+++ build all ++
+
+Use "install.sh" script to automate the building of ADBI and ARTDroid. It builds the projects and push the results files to the device/emu calling the script "pusher.sh"
+
+```
+cd scripts
+bash install.sh
+```
+
+If you want to compile the project manually, please look at the build/clean scripts inside the root project dir.
+
+++ push patch code ++
+
+Use "push_path_code.sh" script to push the _patch code_ to the device/emu.  It takes the _patch code_ as DEX or APK file format.
+
+++ how to run the example  ++
+
+
+```
+adb shell
+su
+cd /data/local/tmp
+chmod 777 init.sh
+sh init.sh
+# GET PID and USER from target process
+chown USER:USER dex/opt
+```
+
+if you have all the files in the right place, the /data/local/tmp dir will look like the following:
+
+```
+root@serranoltexx:/data/local/tmp # ls -lR
+.:
+-rwxrwxrwx root     root           72 2015-08-18 14:10 arm_arthook.log
+-rwxrwxrwx root     root        16431 2015-08-18 14:10 arthook.log
+-rwxrwxrwx root     root      2530532 2015-08-17 14:23 classes.dex
+-rwxrwxrwx root     root           83 2015-07-26 17:53 cleaner.sh
+drwxrwxrwx root     root              2015-08-18 13:12 dex
+-rwxrwxrwx root     root        21900 2015-08-18 13:54 hijack
+-rwxrwxrwx root     root          868 2015-08-18 13:17 init.sh
+-rwxrwxrwx root     root        46320 2015-08-18 14:10 libarthookdemo.so
+-rwxrwxrwx root     root         1436 2015-08-18 13:19 runhijack.sh
+
+./dex:
+drwxrwxrwx USER     USER              2015-08-18 13:20 opt
+-rwxrwxrwx root     root      2530532 2015-08-18 14:10 target.dex
+```
+
+now typing: 
+
+```
+sh runhijack.sh -h
+```
+
+the hijack tool is called and the shared library with the hooking engine is injected into the target process.
+
+All examples are distributed with full source code.
 
 
 ### vtable hooking for fun and profit
@@ -63,6 +156,4 @@ The patch code must be compiled as DEX file, it will be loaded at runtime from t
 * [ART - vtable hooking](https://steelcode.github.io/android/2015/06/21/art-hooking-vtable-for-fun-and-profit/)
 
 
-## How to use
-
-# !! [[gsocdemo]] !!
+ 
