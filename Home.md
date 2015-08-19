@@ -1,6 +1,6 @@
 This project is developed under the [GSoC program](https://www.google-melange.com/gsoc/project/details/google/gsoc2015/vaioco/5741031244955648) and with the supervision of the [Honeynet project](https://www.honeynet.org/node/1213).  
 
-## ARTDroid: Simple and easy to use framework to intercept virtual-method calls under the Android ART runtime.  
+### ARTDroid: Simple and easy to use framework to intercept virtual-method calls under the Android ART runtime.  
 This framework can be used on the Android emulator and on a real-world device as well.
 
 ART is the new Android application runtime. It is based on compilation Ahead-of-time, instead of Just-in-Time approach used by Dalvik Virtual Machine. 
@@ -15,7 +15,7 @@ ARTDroid includes as git-submodule the *hijack* source code taken from [ADBI](ht
 
 [Test App repository](https://github.com/steelcode/TestingMalwareApp)
 
-[ARTDroid demo](https://github.com/steelcode/art-hook-bridge-gsoc15)
+[ARTDroid demo](https://github.com/steelcode/art-hook-vtable-gsoc15/tree/master/examples/arthook_demo)
 
 
 ## Getting started and dependencies
@@ -27,18 +27,21 @@ All the info you need to know to run ARTDroid are described inside the [[getting
 
 ### libarthook
 
-The library provides the hooking functionality, it is compiled as a static library (libarthook.a). In order to use the framework you need to include the static library in your code and compile producing a shared library. It must be injected inside the target process using the "hijack" tool. In "examples/arthook_demo" directory there is an example.
+The library provides the hooking functionality, it is compiled as a static library (libarthook.a). You need to link it in you code and compile as a shared library.
+The shared library must be injected inside the target process using the "hijack" tool. In "examples/arthook_demo" directory there is a demo to show how the framework works.
 
-In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch code_). The framework permits to define the _patch code_ using the Java programming language, it will be loaded (using the system class loader) at runtime using a DEX file.  
 
-As demo, the DEX file "examples/classes.dex" contains the _patch code_ written in Java. It defines  **getDeviceId** and **openFileOutput** API methods.
+In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch code_). The framework permits to define the _patch code_ using the Java programming language, it will be loaded (using the system class loader) at runtime using the DEX file.  
+
+As demo, the DEX file "examples/classes.dex" provides the _patch code_ written in Java. It defines two demo hooks against **getDeviceId** and **openFileOutput** API methods.
 
 The following paragraphs describe how the hooking engine works:
 
 ### java patch code definition
 
-The following code define two *patch methods*. Each patch method must have as first argument an Object (it represent the reference to the **this** Object), following by the original method's arguments. The framework permits to call the original method implementation from the Java world using Java reflection.  
+Users can write their _path code_ in Java language, specifing the "control logic" and which methods they want to hook, it will be loaded at runtime by the framework.
 
+The following code define two *patch methods*. Each patch method must have as first argument an Object (it represent the reference to the **this** Object), following by the original method's arguments. The framework permits to call the original method implementation from the Java world using Java reflection. (for tech details see the blog posts)
 
 ```
 public static String getDeviceId(Object thiz) {
@@ -77,7 +80,7 @@ public  static FileOutputStream openFileOutput(Object thiz, String s, int i) {
 
 The following are easy to follow step-by-step instructions for howto build and use ARTDroid.
 
-The are one example included in the library, it hooks "getDeviceID" and "openFileOutput" API methods. The included example _patch code_, provided as DEX file ("examples/classes.dex"), log the call arguments inside logcat and modify the value returned by "getDeviceID".
+The are one DEX example included in the library, it hooks "getDeviceID" and "openFileOutput" API methods. The included example _patch code_, provided as DEX file ("examples/classes.dex"), log the call arguments inside logcat and modify the value returned by "getDeviceID".
 
 There is an "all-in-one" script to automate the demo execution, 
 please run emu or connect the phone and type the following commands:
@@ -138,13 +141,13 @@ drwxrwxrwx USER     USER              2015-08-18 13:20 opt
 -rwxrwxrwx root     root      2530532 2015-08-18 14:10 target.dex
 ```
 
-now typing: 
+now running the following script: 
 
 ```
 sh runhijack.sh -h
 ```
 
-the hijack tool is called and the shared library with the hooking engine is injected into the target process.
+the hijack tool is called and the shared library is injected into the target process.
 
 All examples are distributed with full source code.
 
