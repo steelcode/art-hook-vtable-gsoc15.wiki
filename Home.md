@@ -1,7 +1,8 @@
 This project is developed under the [GSoC program](https://www.google-melange.com/gsoc/project/details/google/gsoc2015/vaioco/5741031244955648) and with the supervision of the [Honeynet project](https://www.honeynet.org/node/1213).  
 
 ### ARTDroid: Simple and easy to use framework to intercept virtual-method calls under the Android ART runtime.  
-This framework can be used on the Android emulator and on a real-world device as well.
+
+ARTDroid can be used on the Android emulator and on a real-world device as well.
 
 ART is the new Android application runtime. It is based on compilation Ahead-of-time, instead of Just-in-Time approach used by Dalvik Virtual Machine. 
 From the Android version 4.4.4 users can switch to ART runtime, from the lollipop version it is the default runtime.
