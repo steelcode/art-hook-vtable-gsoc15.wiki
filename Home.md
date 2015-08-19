@@ -6,19 +6,19 @@ This framework can be used on the Android emulator and on a real-world device as
 ART is the new Android application runtime. It is based on compilation Ahead-of-time, instead of Just-in-Time approach used by Dalvik Virtual Machine. 
 From the Android version 4.4.4 users can switch to ART runtime, from the lollipop version it is the default runtime.
 
-Using ART runtime Android applications are compiled into native code. When an application is installed the binary "dex2oat" is used to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved under the *dalvik-cache* directory and it will loaded as a dynamic object when the application is executed.
+Using ART runtime Android applications are compiled into native code. When an application is installed the binary "dex2oat" is used to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved under the *dalvik-cache* directory and it will be loaded as a dynamic object.
   
-This project aims to implement an old technique (vtable hijacking) against the new Android runtime ART. Tampering the ART vtable's pointers we can detour calls to virtual-methods. The ART vtable is used for lookup a virtual-method inside a Java Class type, in order to implement things like Java polymorphism.  
+This project aims to implement an old technique (vtable hijacking) against the new Android runtime ART. Hijacking the ART vtable's pointers we can detour calls to virtual-methods. The ART vtable is used to lookup a virtual-method inside a Java Class type in order to implement things like Java polymorphism.  
 At the following [link](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
 
-ARTDroid includes as git-submodule the *hijack* source code taken from [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner.
+ARTDroid includes as git-submodule the *hijack* source code taken from [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner. (Thanks you Collin)
 
 [Test App repository](https://github.com/steelcode/TestingMalwareApp)
 
 [ARTDroid demo](https://github.com/steelcode/art-hook-vtable-gsoc15/tree/master/examples/arthook_demo)
 
 
-## Getting started and dependencies
+## Getting started...
 All the info you need to know to run ARTDroid are described inside the [[getting started]] page.
 
 
@@ -27,7 +27,7 @@ All the info you need to know to run ARTDroid are described inside the [[getting
 
 ### libarthook
 
-The library provides the hooking functionality, it is compiled as a static library (libarthook.a). You need to link it in you code and compile as a shared library.
+The library provides the hooking functionality, it is compiled as a static library (libarthook.a). You need to link to it and compile your code as a shared library.
 The shared library must be injected inside the target process using the "hijack" tool. In "examples/arthook_demo" directory there is a demo to show how the framework works.
 
 
