@@ -80,10 +80,10 @@ public  static FileOutputStream openFileOutput(Object thiz, String s, int i) {
 
 The following are easy to follow step-by-step instructions for howto build and use ARTDroid.
 
-The are one DEX example included in the library, it hooks "getDeviceID" and "openFileOutput" API methods. The included example _patch code_, provided as DEX file ("examples/classes.dex"), log the call arguments inside logcat and modify the value returned by "getDeviceID".
+There is one DEX file ("examples/classes.dex") as example included in the library, it hooks "getDeviceID" and "openFileOutput" API methods. It logs call's arguments inside logcat and modify the "getDeviceID" method's return value.
 
 There is an "all-in-one" script to automate the demo execution, 
-please run emu or connect the phone and type the following commands:
+please run emu or enable ADB on the phone and type the following commands:
 
 ```
 cd scripts
@@ -95,7 +95,7 @@ The following are the steps executed by the above script.
 
 ++ build all ++
 
-Use "install.sh" script to automate the building of ADBI and ARTDroid. It builds the projects and push the results files to the device/emu calling the script "pusher.sh"
+Use "install.sh" script to automate the building of ADBI and ARTDroid. It builds the projects and push the files to the device/emu calling the script "pusher.sh"
 
 ```
 cd scripts
@@ -111,9 +111,9 @@ Use "push_patch_code.sh" script to push the _patch code_ to the device/emu.  It 
 ++ how to run the example  ++
 
 
+
 ```
 adb shell
-su
 cd /data/local/tmp
 chmod 777 init.sh
 sh init.sh
