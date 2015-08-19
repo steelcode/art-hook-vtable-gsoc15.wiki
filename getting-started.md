@@ -4,11 +4,11 @@
 
 * Please on real-world devices enable the *checkjni* property (see this [doc](http://developer.android.com/training/articles/perf-jni.html#extended_checking)). This dependence will be not required with the next release.
 
-* Android NDK is required. Please add the NDK into your *$PATH*.  
+* Android NDK. Please add it to your *$PATH*.  
 
-* The Android SDK is required too, add it to your *$PATH*.
+* Android SDK, add it to your *$PATH*.
 
 * adbd on the device/emu must run as root user (run command: "adb root")
 
-* busybox need to be installed on the device/emu
+* busybox
 
