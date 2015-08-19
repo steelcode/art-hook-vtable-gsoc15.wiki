@@ -10,5 +10,5 @@
 
 * adbd on the device/emu must run as root user (run command: "adb root")
 
-* busybox need to be installed on the device/emu (a binary for armv7 is in the "examples" dir)
+* busybox need to be installed on the device/emu
 
