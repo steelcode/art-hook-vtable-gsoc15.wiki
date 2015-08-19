@@ -33,13 +33,13 @@ The shared library must be injected inside the target process using the "hijack"
 
 In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch code_). The framework permits to define the _patch code_ using the Java programming language, it will be loaded (using the system class loader) at runtime using the DEX file.  
 
-As demo, the DEX file "examples/classes.dex" provides the _patch code_ written in Java. It defines two demo hooks against **getDeviceId** and **openFileOutput** API methods.
+As demo, the DEX file "examples/classes.dex" defines two demo hooks against **getDeviceId** and **openFileOutput** API methods.
 
 The following paragraphs describe how the hooking engine works:
 
 ### java patch code definition
 
-Users can write their _path code_ in Java language, specifing the "control logic" and which methods they want to hook, it will be loaded at runtime by the framework.
+Users can write their _patch code_ in Java language, specifing the "control logic" and which methods they want to hook, it will be loaded at runtime by the framework.
 
 The following code define two *patch methods*. Each patch method must have as first argument an Object (it represent the reference to the **this** Object), following by the original method's arguments. The framework permits to call the original method implementation from the Java world using Java reflection. (for tech details see the blog posts)
 
@@ -106,7 +106,7 @@ If you want to compile the project manually, please look at the build/clean scri
 
 ++ push patch code ++
 
-Use "push_path_code.sh" script to push the _patch code_ to the device/emu.  It takes the _patch code_ as DEX or APK file format.
+Use "push_patch_code.sh" script to push the _patch code_ to the device/emu.  It takes the _patch code_ as DEX or APK file format.
 
 ++ how to run the example  ++
 
