@@ -153,16 +153,17 @@ drwxrwxrwx USER     USER              2015-08-18 13:20 opt
 -rwxrwxrwx root     root      2530532 2015-08-18 14:10 target.dex
 ```
 
-now running the following script: 
+now run the following script: 
 
 ```
 sh runhijack.sh -h
 ```
 
-the hijack tool is called and the shared library is injected into the target process.
+to inject the shared library into the target process using hijack tool.
+
+
 
 All examples are distributed with full source code.
-
 
 ### vtable hooking for fun and profit
 
