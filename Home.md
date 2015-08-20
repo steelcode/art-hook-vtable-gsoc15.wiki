@@ -92,17 +92,17 @@ As demo, the DEX file "examples/classes.dex" defines three hooks against **getDe
 
 The following are easy to follow step-by-step instructions for howto build and use ARTDroid.
 
-There is one DEX file ("examples/classes.dex") as example included in the library, it hooks "getDeviceID" and "openFileOutput" API methods. It logs call's arguments inside logcat and modify the "getDeviceID" method's return value.
+There is an example DEX file ("examples/classes.dex") included in the library, it hooks "getDeviceID" , "openFileOutput", "sendTextMessage" API's methods. It logs call's arguments inside logcat and modify the "getDeviceID" method's return value.
 
-There is an "all-in-one" script to automate the demo execution, 
-please run emu or enable ADB on the phone and type the following commands:
+There is an "one-script" to automate the demo execution, 
+please, running phone/emu with ADB connected (and running as root) type the following commands:
 
 ```
 cd scripts
 bash rundemo.sh
 
 ```
-The following are the steps executed by the above script.
+The following are the main steps executed by the above script. Obviously you can reproduce them by your hands instead of use the "one-script" :)
 
 
 ++ build all ++
