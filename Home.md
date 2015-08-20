@@ -46,12 +46,12 @@ Howto use the library at [[use library]] page.
 
 ### java patch code
 
-Users can write own _patch code_ in Java language, defining the code to execute when a call to the target method is trapped. The _patch code_ will be loaded at runtime using a DexClassLoader.
+Users can write own _patch code_ in Java language, defining the code to be executed when a call to the target method is trapped. The _patch code_ will be loaded at runtime using a DexClassLoader.
 
-The following example code define two _patch code_ for two hooked methods. Each patch method must have as first argument an Object (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch code_ using the Java reflection. (ARTDroid hooks all Java reflection calls, for tech details see the blog posts)
+The following snippet code define two _patch code_ for two hooked methods. Each patch method must have as first argument an Object (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch code_ using the Java reflection. (ARTDroid hooks all Java reflection calls, for tech details refer to the blog post)
 
 ```
-//called when the target application calls getDeviceId API's method
+//called when the target application call getDeviceId API's method
 public static String getDeviceId(Object thiz) {
     String imeistring = "";
     Log.d(TAG, "FAKE GETDEVICEID !!");
@@ -68,7 +68,7 @@ public static String getDeviceId(Object thiz) {
     
 }
 
-//called when the target application calls openFileOutput API's method
+//called when the target application call openFileOutput API's method
 public  static FileOutputStream openFileOutput(Object thiz, String s, int i) {
     Log.d(TAG, "FAKE OPEN FILE OUTPUT name : " + s + " mode: " + i);
     Log.d(TAG, "obj =: " + thiz.toString() + thiz.getClass().getName());
@@ -85,7 +85,7 @@ public  static FileOutputStream openFileOutput(Object thiz, String s, int i) {
 }
 ```
 
-As demo, the DEX file "examples/classes.dex" defines three hooks against **getDeviceId** , **openFileOutput** , **sendTextMessage** API's methods.
+As demo, the DEX file "examples/classes.dex" defines three hooks against **getDeviceId** , **openFileOutput** , **sendTextMessage** Android API's methods.
 
 ## How to use
 
