@@ -1,6 +1,6 @@
 This project is developed under the [GSoC program](https://www.google-melange.com/gsoc/project/details/google/gsoc2015/vaioco/5741031244955648) and with the supervision of the [Honeynet project](https://www.honeynet.org/node/1213).  
 
-### ARTDroid: Simple and easy to use framework to intercept virtual-method calls under the Android ART runtime.  
+### ARTDroid: Simple and easy to use library to intercept virtual-method calls under the Android ART runtime.  
 
 ARTDroid supports both Android emulator and physical devices.
 
@@ -23,7 +23,7 @@ Ok, but why only virtual-methods? Hey, this is the first release. The best is in
 [ARTDroid demo](https://github.com/steelcode/art-hook-vtable-gsoc15/tree/master/examples/arthook_demo)
 
 
-[Demo video on youtube](http://youtu.be/jUsTIZSVzTk)
+[ARTDroid demo video](https://vimeo.com/136856581)
 
 
 ## Getting started...
@@ -42,12 +42,13 @@ The shared library must be injected inside the target process using the "hijack"
 
 In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch code_). The framework permits to define the _patch code_ using the Java programming language, it will be loaded (using the system class loader) at runtime using a DEX file.  
 
+Howto use the library at [[use library]] page.
 
 ### java patch code
 
 Users can write own _patch code_ in Java language, defining the code to execute when a call to the target method is trapped. The _patch code_ will be loaded at runtime using a DexClassLoader.
 
-The following example code define two _patch code_ for two hooked methods. Each patch method must have as first argument an Object (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch code_ using the Java reflection. (for tech details see the blog posts)
+The following example code define two _patch code_ for two hooked methods. Each patch method must have as first argument an Object (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch code_ using the Java reflection. (ARTDroid hooks all Java reflection calls, for tech details see the blog posts)
 
 ```
 //called when the target application calls getDeviceId API's method
@@ -173,4 +174,4 @@ All examples are distributed with full source code.
 
 
 
-*I would like to thanks @marcograss and @emd3l for supporting my heresy and for all the (in)sane things*
+*I would like to thanks @marcograss and @emd3l for supporting my heresy and for all the (in)sane things and my GSoC project mentor Cong Zheng*
