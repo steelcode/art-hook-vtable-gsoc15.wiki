@@ -172,4 +172,4 @@ All examples are distributed with full source code.
 * [ART - vtable hooking](https://steelcode.github.io/android/2015/06/21/art-hooking-vtable-for-fun-and-profit/)
 
 
- 
+ *I would like to thanks @marcograss and @emd3l for supporting my heresy and for all the (in)sane things*
