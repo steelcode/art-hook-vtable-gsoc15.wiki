@@ -46,7 +46,7 @@ As demo, the DEX file "examples/classes.dex" defines three hooks against **getDe
 
 The following paragraphs describe how the hooking engine works:
 
-### java patch code definition
+### java patch code
 
 Users can write their _patch code_ in Java language, defining the code to execute when the target method is trapped. The _patch code_ will be loaded at runtime using a DexClassLoader.
 
