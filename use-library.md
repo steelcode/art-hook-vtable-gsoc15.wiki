@@ -2,7 +2,8 @@
 
 *actually adding the _patch_code require your interaction*
 
-Creating new _path code_ is a really easy step. Write your code in Java, you can use Android API's methods as "normal", create a DEX file and push it in /data/local/tmp dir
+Creating new _patch code_ is a step "up-to-you". 
+In have to write your code in Java, you can use Android API's methods as "normal", create a DEX file and push it in /data/local/tmp dir
 Open arthook_demo.h in "examples/arthook_demo/jni" and change the *MYHOOKCLASS* value with your.
 Open arthook_demo.c in the same dir and add the method you want to hook following the below sample:
 
