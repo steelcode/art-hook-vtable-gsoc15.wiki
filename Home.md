@@ -2,24 +2,32 @@ This project is developed under the [GSoC program](https://www.google-melange.co
 
 ### ARTDroid: Simple and easy to use framework to intercept virtual-method calls under the Android ART runtime.  
 
-ARTDroid can be used on the Android emulator and on a real-world device as well.
+ARTDroid supports both Android emulator and physical devices.
 
-ART is the new Android application runtime. It is based on compilation Ahead-of-time, instead of Just-in-Time approach used by Dalvik Virtual Machine. 
+ART is the new Android application runtime. It is based on Ahead-of-time compilation instead of Just-in-Time used by Dalvik Virtual Machine. 
 From the Android version 4.4.4 users can switch to ART runtime, from the lollipop version it is the default runtime.
 
-Using ART runtime Android applications are compiled into native code. When an application is installed the binary "dex2oat" is used to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved under the *dalvik-cache* directory and it will be loaded as a dynamic object.
+Android applications running on ART are compiled into native code at the installation time. "dex2oat" binary is used to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved under the *dalvik-cache* directory and it will be loaded as a dynamic object.
   
-This project aims to implement an old technique (vtable hijacking) against the new Android runtime ART. Hijacking the ART vtable's pointers we can detour calls to virtual-methods. The ART vtable is used to lookup a virtual-method inside a Java Class type in order to implement things like Java polymorphism.  
+This project aims to implement an old technique (vtable hijacking) against the new Android runtime ART. ART vtable's pointers hijacking permits to detour any virtual-methods calls to our code. 
+The ART vtable is used to lookup a virtual-method in order to implement things like Java polymorphism.  
 At the following [link](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
 
-ARTDroid includes as git-submodule the *hijack* source code taken from [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner. (Thank you)
+ARTDroid includes [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner as git-submodule. (Thank you Collin!)
+
+Ok, but why only virtual-methods? Hey, this is the first release. The best is incoming ;)
+
+
 [Test App repository](https://github.com/steelcode/TestingMalwareApp)
 
 [ARTDroid demo](https://github.com/steelcode/art-hook-vtable-gsoc15/tree/master/examples/arthook_demo)
 
 
+[Demo video on youtube](http://youtu.be/jUsTIZSVzTk)
+
+
 ## Getting started...
-All the info you need to know to run ARTDroid are described inside the [[getting started]] page.
+All the info you need to know to run ARTDroid are described in the [[getting started]] page.
 
 
 ## How it works
