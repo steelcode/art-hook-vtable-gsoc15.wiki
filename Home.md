@@ -11,7 +11,7 @@ Android applications running on ART are compiled into native code at the install
   
 This project aims to implement an old technique (vtable hijacking) against the new Android runtime ART. Hijacking ART vtable's pointers permits to detour any virtual-methods calls to our code. 
 The ART vtable is used to lookup a virtual-method in order to implement things like Java polymorphism.  
-At the following [link](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
+At the following [page](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
 
 ARTDroid doesn't require both Application's code and Android system's code modifications, only root privilege.
 
