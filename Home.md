@@ -20,7 +20,7 @@ Ok, but why only virtual-methods? Hey, this is the first release. The best is in
 
 [Test App repository](https://github.com/steelcode/TestingMalwareApp)
 
-[ARTDroid demo](https://github.com/steelcode/art-hook-vtable-gsoc15/tree/master/examples/arthook_demo)
+[ARTDroid example](https://github.com/steelcode/art-hook-vtable-gsoc15/tree/master/examples/arthook_demo)
 
 
 [ARTDroid demo video](https://vimeo.com/136856581)
