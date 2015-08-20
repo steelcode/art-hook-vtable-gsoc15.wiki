@@ -15,7 +15,7 @@ At the following [link](https://steelcode.github.io) you can find more technical
 
 ARTDroid doesn't require both Application's code and Android system's code modifications, only root privilege.
 
-ARTDroid includes [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner as git-submodule. (Thank you Collin!)
+ARTDroid uses [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner, included as git-submodule.
 
 Ok, but why only virtual-methods? Hey, this is the first release. The best is incoming ;)
 
