@@ -166,6 +166,8 @@ to inject the shared library into the target process using hijack tool.
 
 All examples are distributed with full source code.
 
+* [ARTDroid example](https://github.com/steelcode/art-hook-bridge-gsoc15)
+
 ### vtable hooking for fun and profit
 
 * [Intro](https://steelcode.github.io/2015/06/21/android-art-internals---1/)
