@@ -48,7 +48,7 @@ Howto use the library at [[use library]] page.
 
 Users can write own _patch code_ in Java language, defining the code to be executed when a call to the target method is trapped. The _patch code_ will be loaded at runtime using a DexClassLoader.
 
-The following snippet code define two _patch code_ for two hooked methods. Each patch method must have as first argument an Object (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch code_ using the Java reflection. (ARTDroid hooks all Java reflection calls, for tech details refer to the blog post)
+The following snippet code define two _patch code_ for two hooked methods. The new method's first arguments must be an Object type (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch code_ using the Java reflection. (ARTDroid hooks all Java reflection calls, for tech details refer to the blog post)
 
 ```
 //called when the target application call getDeviceId API's method
