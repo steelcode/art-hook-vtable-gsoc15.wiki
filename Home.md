@@ -121,9 +121,7 @@ If you want to compile the project manually, please look at the build/clean scri
 
 Use "push_patch_code.sh" script to push the _patch code_ to the device/emu.  It takes the _patch code_ as DEX or APK file format.
 
-++ how to run the example  ++
-
-
+++ prepare envinronment  ++
 
 ```
 adb shell
@@ -153,6 +151,7 @@ drwxrwxrwx root     root              2015-08-18 13:12 dex
 drwxrwxrwx USER     USER              2015-08-18 13:20 opt
 -rwxrwxrwx root     root      2530532 2015-08-18 14:10 target.dex
 ```
+
 
 now run the following script: 
 
