@@ -14,8 +14,8 @@ Open arthook_demo.c and add the methods you want to hook following the structure
 ```
 
 * first item: target class name
-* second: method name
-* 3: method signature
+* second: target method name
+* 3: target method signature
 * 5: patch method name
 * 6: patch method signature (remind the extra argument)
 
