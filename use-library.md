@@ -13,10 +13,10 @@ Open arthook_demo.c and add the methods you want to hook following the structure
         MYHOOKCLASS, "getDeviceId", "(Ljava/lang/Object;)Ljava/lang/String;", NULL},
 ```
 
-first item: target class name
-second: method name
-3: method signature
-5: patch method name
-6: patch method signature (remind the extra argument)
+* first item: target class name
+* second: method name
+* 3: method signature
+* 5: patch method name
+* 6: patch method signature (remind the extra argument)
 
 ALL DONE!! happy hooking!
