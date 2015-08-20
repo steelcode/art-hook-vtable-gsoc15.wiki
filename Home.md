@@ -37,10 +37,10 @@ All the info you need to know to run ARTDroid are described in the [[getting sta
 ### libarthook
 
 The library provides the hooking functionality, it is compiled as a static library (libarthook.a). You need to link to it and compile your code as a shared library.
-The shared library must be injected inside the target process using the "hijack" tool. In "examples/arthook_demo" directory there is a demo to show how the framework works.
+The shared library must be injected inside the target process using the "hijack" tool. In "examples/arthook_demo" directory there is a demo to show how the library works.
 
 
-In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch code_). The framework permits to define the _patch code_ using the Java programming language, it will be loaded (using the system class loader) at runtime using a DEX file.  
+In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch code_). The library permits to define the _patch code_ using the Java programming language, it will be loaded (using the system class loader) at runtime using a DEX file.  
 
 Howto use the library at [[use library]] page.
 
