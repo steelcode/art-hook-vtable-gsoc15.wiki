@@ -42,7 +42,7 @@ The shared library must be injected inside the target process using the "hijack"
 
 In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch code_). The framework permits to define the _patch code_ using the Java programming language, it will be loaded (using the system class loader) at runtime using a DEX file.  
 
-As demo, the DEX file "examples/classes.dex" defines three hooks against **getDeviceId** , **openFileOutput** , ** sendTextMessage ** API's methods.
+As demo, the DEX file "examples/classes.dex" defines three hooks against **getDeviceId** , **openFileOutput** , **sendTextMessage** API's methods.
 
 The following paragraphs describe how the hooking engine works:
 
