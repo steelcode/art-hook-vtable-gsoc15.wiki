@@ -3,10 +3,10 @@
 *actually adding the _patch_code require your interaction*
 
 Creating new _patch code_ is really a step "up-to-you". 
-You have to write your code in Java, you can use Android API's methods as "normal", create a DEX file and push it to /data/local/tmp dir
+You have to write your code in Java, you can use Android API's methods as "normal", create a DEX file and push it to "/data/local/tmp" dir
 
 Open arthook_demo.h in "examples/arthook_demo/jni" and change the *MYHOOKCLASS* value with your.
-Open arthook_demo.c in the same dir and add the method you want to hook following the below sample:
+Open arthook_demo.c in the same dir and add the method you want to hook following the following sample:
 
 ```
 {"android/telephony/TelephonyManager","getDeviceId","()Ljava/lang/String;",
