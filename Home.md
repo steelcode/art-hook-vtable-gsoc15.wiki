@@ -27,6 +27,7 @@ Ok, but why only virtual-methods? Hey, this is the first release. The best is in
 
 
 ## Getting started...
+
 All the info you need to know to run ARTDroid are described in the [[getting started]] page.
 
 
@@ -39,17 +40,17 @@ The library provides the hooking functionality, it is compiled as a static libra
 The shared library must be injected inside the target process using the "hijack" tool. In "examples/arthook_demo" directory there is a demo to show how the framework works.
 
 
-In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch code_). The framework permits to define the _patch code_ using the Java programming language, it will be loaded (using the system class loader) at runtime using the DEX file.  
+In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch code_). The framework permits to define the _patch code_ using the Java programming language, it will be loaded (using the system class loader) at runtime using a DEX file.  
 
-As demo, the DEX file "examples/classes.dex" defines two demo hooks against **getDeviceId** and **openFileOutput** API methods.
+As demo, the DEX file "examples/classes.dex" defines three hooks against **getDeviceId** , **openFileOutput** , ** sendTextMessage ** API's methods.
 
 The following paragraphs describe how the hooking engine works:
 
 ### java patch code definition
 
-Users can write their _patch code_ in Java language, specifing the "control logic" and which methods they want to hook, it will be loaded at runtime by the framework.
+Users can write their _patch code_ in Java language, defining the code to execute when the target method is trapped. The _patch code_ will be loaded at runtime using a DexClassLoader.
 
-The following code define two *patch methods*. Each patch method must have as first argument an Object (it represent the reference to the **this** Object), following by the original method's arguments. The framework permits to call the original method implementation from the Java world using Java reflection. (for tech details see the blog posts)
+The following code define two *patch methods* as example. Each patch method must have as first argument an Object (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch code_ using the Java reflection. (for tech details see the blog posts)
 
 ```
 public static String getDeviceId(Object thiz) {
