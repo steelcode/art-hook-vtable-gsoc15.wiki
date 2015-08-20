@@ -48,17 +48,20 @@ The following paragraphs describe how the hooking engine works:
 
 ### java patch code
 
-Users can write their _patch code_ in Java language, defining the code to execute when the target method is trapped. The _patch code_ will be loaded at runtime using a DexClassLoader.
+Users can write own _patch code_ in Java language, defining the code to execute when the target method is trapped. The _patch code_ will be loaded at runtime using a DexClassLoader.
 
-The following code define two *patch methods* as example. Each patch method must have as first argument an Object (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch code_ using the Java reflection. (for tech details see the blog posts)
+The following example code define two _patch code_ for two hooked methods. Each patch method must have as first argument an Object (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch code_ using the Java reflection. (for tech details see the blog posts)
 
 ```
+//called when the target application calls getDeviceId API's method
+
 public static String getDeviceId(Object thiz) {
     String imeistring = "";
     Log.d(TAG, "FAKE GETDEVICEID !!");
     Log.d(TAG, "obj =: " + thiz.toString() + thiz.getClass().getName());
     Method m = null;
-    try {
+    try {       
+        //call the original method, this call is managed by ARTDroid
         m = thiz.getClass().getMethod("getDeviceId", null);
         imeistring = (String) m.invoke(thiz, null);
         return imeistring + "!!!w00t!!!!";
@@ -68,18 +71,21 @@ public static String getDeviceId(Object thiz) {
     
 }
 
+//called when the target application calls openFileOutput API's method
+
 public  static FileOutputStream openFileOutput(Object thiz, String s, int i) {
     Log.d(TAG, "FAKE OPEN FILE OUTPUT name : " + s + " mode: " + i);
     Log.d(TAG, "obj =: " + thiz.toString() + thiz.getClass().getName());
     Method m = null;
     FileOutputStream res = null;
     try {
+        //call the original method, this call is managed by ARTDroid
         m = thiz.getClass().getMethod("openFileOutput",String.class, int.class);
         res = (FileOutputStream) m.invoke(thiz,s,i);
+        return res;
     } catch (Exception e) {
 		[...]	
 	}
-    return res;
 }
 ```
 
