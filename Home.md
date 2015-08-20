@@ -13,7 +13,7 @@ This project aims to implement an old technique (vtable hijacking) against the n
 The ART vtable is used to lookup a virtual-method in order to implement things like Java polymorphism.  
 At the following [link](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
 
-ARTDroid doesn't require any Application or Android system code modifications, only root privilege.
+ARTDroid doesn't require both Application's code and Android system's code modifications, only root privilege.
 
 ARTDroid includes [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner as git-submodule. (Thank you Collin!)
 
