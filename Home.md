@@ -25,7 +25,7 @@ Ok, but why only virtual-methods? Hey, this is the first release. The best is in
 [ARTDroid example](https://github.com/steelcode/art-hook-vtable-gsoc15/tree/master/examples/arthook_demo)
 
 
-[ARTDroid demo video](https://vimeo.com/136856581)
+[ARTDroid demo video](https://vimeo.com/136910276)
 
 
 ## Getting started...
