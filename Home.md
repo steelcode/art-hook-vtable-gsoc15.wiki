@@ -34,8 +34,8 @@ All the info you need to know to run ARTDroid are described in the [[getting sta
 
 ARTDroid is composed by two sides, the native component written in C and the _patch code_ written in Java.
 
-The native component, called "libarthook", is the static library which implement the hooking functionality and represent the ARTDroid core,
-while the Java component is used to define the _patch methods_. It permits to the user to add new _patch methods_.
+The native component, called "libarthook", is the static library which implement the hooking functionality,
+while the Java component is used to define the _patch methods_. It permits to the user to add new _patch methods_ using the Java language.
 
 
 ### libarthook
@@ -45,7 +45,7 @@ The shared library must be injected inside the target process using the "hijack"
 
 In "examples/arthook_demo" directory there is a demo to show how the library works.
 
-In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch method_). The library permits to write the _patch method_ using the Java programming language, it will be loaded (using DexClassLoader) at runtime as a DEX file.  
+In order to divert a virtual-method call, we need to define the (address of) alternative method to call (the _patch method_). The library allows to write the _patch method_ using the Java programming language, it will be loaded (using DexClassLoader) at runtime as a DEX file.  
 
 To find the *vtable* which contains the target virtual method to hook we use the following approach:
 
