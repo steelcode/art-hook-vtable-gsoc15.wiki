@@ -104,7 +104,7 @@ If you want to compile the project manually, please look at the build/clean scri
 
 ++ push patch code ++
 
-Use "push_patch_code.sh" script to push the _patch method_ to the device/emu.  It takes the _patch method_ as DEX or APK file format.
+Use "push_patch_code.sh" script to push the _patch methods_ to the device/emu.  It takes a DEX or APK argument.
 
 ++ prepare envinronment  ++
 
@@ -112,7 +112,7 @@ Use "push_patch_code.sh" script to push the _patch method_ to the device/emu.  I
 adb shell
 cd /data/local/tmp
 chmod 777 init.sh
-sh init.sh
+sh init.sh  #this must be runned only one time per device/emu
 # GET PID and USER from target process
 chown USER:USER dex/opt
 ```
@@ -138,15 +138,11 @@ drwxrwxrwx USER     USER              2015-08-18 13:20 opt
 ```
 
 
-now run the following script: 
+to injecting the shared library into the target process using hijack tool, run the following script: 
 
 ```
 sh runhijack.sh -h
 ```
-
-to inject the shared library into the target process using hijack tool.
-
-
 
 All examples are distributed with full source code.
 
