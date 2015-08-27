@@ -86,6 +86,7 @@ cd scripts
 bash rundemo.sh
 ```
 
+The "rundemo.sh" script compiles the project to produce the shared library, push the files to the device/emu and runs the test app injecting the hooking engine (.so) inside it.
 
 The following are the steps executed by the above script. Obviously you can reproduce them by your hands instead of use the "one-script" :)
 
