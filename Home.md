@@ -64,7 +64,7 @@ To find the *vtable* which contains the target virtual method to hook we use the
 
 Users can write own _patch method_ in Java language, defining the code to be executed when a call to the target method is trapped. The _patch method_ will be loaded at runtime using a DexClassLoader.
 
-
+Please refer to the [[java patch code]] page.
 
 ## How to run the demo
 
