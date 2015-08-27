@@ -63,11 +63,11 @@ All the relative offsets above are got from AOSP ART implementation.
 At the following [page](https://steelcode.github.io) you can find more technical information about how the vtable is used by the ART runtime.
 
 
-### java patch code
+### patch code
 
 Users can write their own _patch methods_ to define the code to be executed when a call to the target method is trapped.
 
-Please refer to the [[java patch code]] page.
+Please refer to the [[patch code]] page.
 
 ## How to run the demo
 
