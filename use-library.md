@@ -63,3 +63,4 @@ static WrapMethodsToHook methodsToHook[] = {
 * 6: patch method signature (remind the extra argument)
 
 
+ALL DONE!! happy hooking!

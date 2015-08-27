@@ -1,4 +1,6 @@
-The following snippet code define two _patch method_ for two hooked methods. The new method's first arguments must be an Object type (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch method_ using the Java reflection. (ARTDroid hooks all Java reflection calls, for tech details refer to the blog post)
+The following snippet code define two _patch methods_. The _patch method's_ first arguments must be an Object type (it represent the reference to the **this** Object) followed by the original method's arguments. 
+
+ARTDroid permits to call the original method implementation from a _patch method_ using Java reflection. (ARTDroid hooks all Java reflection calls, for tech details refer to the blog post)
 
 ```
 //called when the target application call getDeviceId API's method
@@ -39,7 +41,7 @@ As demo, the DEX file "examples/classes.dex" defines three hooks against **getDe
 Creating and adding new _path method_ requires the following steps:
 
 1. write your code in Java, you can use any Android API's methods as "normal"
-2. create a DEX file and push it to "/data/local/tmp/dex/target.dex" directory. Please, remember to delete the old DEX file (if any) from "/data/local/tmp/dex/opt"
+2. create the DEX file and push it to the "/data/local/tmp/dex/target.dex" directory. Please, before remember to delete the old DEX file (if any) from "/data/local/tmp/dex/opt"
 
+Ok, almost done. please refer to the [[use library]] page to register the just created _patch methods_ into the native component.
 
-ALL DONE!! happy hooking!
