@@ -44,7 +44,16 @@ In "examples/arthook_demo" directory there is a demo to show how the library wor
 
 In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch method_). The library permits to write the _patch method_ using the Java programming language, it will be loaded (using DexClassLoader) at runtime as a DEX file.  
 
-Howto use the library at [[use library]] page.
+To find the *vtable* which contains the target virtual method to hook we use the following approach:
+
+1. use "FindClass" JNI method to find the target class memory reference 
+2. use "GetMethodID" JNI method to find the target method memory reference (mid)
+3. get the pointer to the vtable using a relative offset from the address of step 1
+4. get the vtable length value using a relative offset from the address of step 1
+5. scan the vtable (using the length as bound) to find the target mid (from step 2)
+6. change the pointer founded at step 5 with the pointer to our _patch method_
+
+[[use library]] page explains how to add new hooks into the native component
 
 ### java patch code
 
@@ -97,7 +106,7 @@ Creating and adding new _path method_ requires the following steps:
 ALL DONE!! happy hooking!
 
 
-## How to use
+## How to run the demo
 
 *please, first read [[getting started]] page!*
 
