@@ -10,7 +10,7 @@ Android applications running on ART are compiled into native code at the install
   
 This project aims to implement an old technique (vtable hijacking) against ART. ART vtable's pointers hijacking permits to divert any virtual-methods calls to our code (_patch method_). 
 
-ARTDroid doesn't require both Application's code and Android system's code modifications, only the root privilege and  supports both Android emulator and physical devices.
+ARTDroid doesn't require both Application's code and Android system's code modifications and  supports both Android emulator and physical devices. It requires only the root privilege.
 
 ARTDroid uses [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner, included as git-submodule.
 
@@ -43,9 +43,9 @@ while the Java component is used to define the _patch methods_. It permits to th
 The library provides the hooking functionality, it is compiled as a static library (libarthook.a). You need to link to it and compile your code as a shared library.
 The shared library must be injected inside the target process using the "hijack" tool. 
 
-In "examples/arthook_demo" directory there is a demo to show how the library works.
+Inside the "examples/arthook_demo" directory there is a demo to show how the library works.
 
-In order to divert a virtual-method call, we need to define the (address of) alternative method to call (the _patch method_). The library allows to write the _patch method_ using the Java programming language, it will be loaded (using DexClassLoader) at runtime as a DEX file.  
+In order to divert a virtual-method call, we need to define (address of) the alternative method to call (the _patch method_). The library allows to write _patch methods_ using the Java language, it will be loaded (using a DexClassLoader) at runtime as a DEX file.  
 
 To find the *vtable* which contains the target virtual method to hook we use the following approach:
 
@@ -65,7 +65,7 @@ At the following [page](https://steelcode.github.io) you can find more technical
 
 ### java patch code
 
-Users can write own _patch method_ in Java language, defining the code to be executed when a call to the target method is trapped. The _patch method_ will be loaded at runtime using a DexClassLoader.
+Users can write their own _patch methods_ to define the code to be executed when a call to the target method is trapped.
 
 Please refer to the [[java patch code]] page.
 
@@ -73,19 +73,21 @@ Please refer to the [[java patch code]] page.
 
 *please, first read [[getting started]] page!*
 
-The following are easy to follow step-by-step instructions for howto build and use ARTDroid.
+The following are easy to follow step-by-step instructions for howto run the demo.
 
-There is an example DEX file ("examples/classes.dex") included in the library, it hooks "getDeviceID" , "openFileOutput", "sendTextMessage" API's methods. It logs call's arguments inside logcat and modify the "getDeviceID" method's return value.
+There is an example DEX file ("examples/classes.dex") included in the library, it defines three _patch methods_ for the "getDeviceID" , "openFileOutput", "sendTextMessage" API's methods.
+This demo logs call's arguments to logcat and modify the "getDeviceID" method's return value adding a static String ("w00t").
 
-There is an "one-script" to automate the demo execution, 
-please, running phone/emu with ADB connected (and running as root) type the following commands:
+There is an "one-script" to automate the demo execution. 
+please, start adb as root and type the following commands into a terminal (on the host)
 
 ```
 cd scripts
 bash rundemo.sh
-
 ```
-The following are the main steps executed by the above script. Obviously you can reproduce them by your hands instead of use the "one-script" :)
+
+
+The following are the steps executed by the above script. Obviously you can reproduce them by your hands instead of use the "one-script" :)
 
 
 ++ build all ++
