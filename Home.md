@@ -156,4 +156,4 @@ All examples are distributed with full source code.
 
 
 
-*I would like to thanks @marcograss and @emd3l for all the (in)sane things and my GSoC project mentor Cong Zheng*
+*I would like to thanks @marcograss and @emd3l and my GSoC project mentor Cong Zheng*
