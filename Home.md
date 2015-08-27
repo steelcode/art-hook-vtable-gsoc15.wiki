@@ -8,7 +8,7 @@ From the Android version 4.4.4 users can switch to ART runtime, from the lollipo
 
 Android applications running on ART are compiled into native code at the installation time. "dex2oat" binary is used to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved under the *dalvik-cache* directory and it will be loaded as a dynamic object.
   
-This project aims to implement an old technique (vtable hijacking) against ART. Hijacking ART vtable's pointers permits to divert any virtual-methods calls to our code (_patch method_). 
+This project aims to implement an old technique (vtable hijacking) against ART. ART vtable's pointers hijacking permits to divert any virtual-methods calls to our code (_patch method_). 
 
 ARTDroid doesn't require both Application's code and Android system's code modifications, only the root privilege and  supports both Android emulator and physical devices.
 
