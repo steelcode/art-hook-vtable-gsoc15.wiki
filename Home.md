@@ -56,6 +56,8 @@ To find the *vtable* which contains the target virtual method to hook we use the
 5. scan the vtable (using the length as bound) to find the target mid (from step 2)
 6. change the pointer founded at step 5 with the pointer to our _patch method_
 
+All the relative offsets are taken from AOSP ART implementation.
+
 [[use library]] page explains how to add new hooks into the native component
 
 At the following [page](https://steelcode.github.io) you can find more technical information about how the vtable is used by the ART runtime.
