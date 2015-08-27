@@ -35,8 +35,9 @@ All the info you need to know to run ARTDroid are described in the [[getting sta
 ## How it works
 
 ARTDroid is composed by two sides, the native component written in C and the _patch code_ written in Java.
+
 The native component, called "libarthook", is the static library which implement the hooking functionality and represent the ARTDroid core,
-while the Java component is used to define the _patch methods_, it permits to the user to add new _patch methods_.
+while the Java component is used to define the _patch methods_. It permits to the user to add new _patch methods_.
 
 
 ### libarthook
@@ -63,51 +64,6 @@ To find the *vtable* which contains the target virtual method to hook we use the
 
 Users can write own _patch method_ in Java language, defining the code to be executed when a call to the target method is trapped. The _patch method_ will be loaded at runtime using a DexClassLoader.
 
-The following snippet code define two _patch method_ for two hooked methods. The new method's first arguments must be an Object type (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch method_ using the Java reflection. (ARTDroid hooks all Java reflection calls, for tech details refer to the blog post)
-
-```
-//called when the target application call getDeviceId API's method
-public static String getDeviceId(Object thiz) {
-    String imeistring = "";
-    Log.d(TAG, "FAKE GETDEVICEID !!");
-    Log.d(TAG, "obj =: " + thiz.toString() + thiz.getClass().getName());
-    Method m = null;
-    try {       
-        //call the original method, this call is managed by ARTDroid
-        m = thiz.getClass().getMethod("getDeviceId", null);
-        imeistring = (String) m.invoke(thiz, null);
-        return imeistring + "!!!w00t!!!!";
-    } catch (Exception e) {
-        [...]
-    } 
-    
-}
-
-//called when the target application call openFileOutput API's method
-public  static FileOutputStream openFileOutput(Object thiz, String s, int i) {
-    Log.d(TAG, "FAKE OPEN FILE OUTPUT name : " + s + " mode: " + i);
-    Log.d(TAG, "obj =: " + thiz.toString() + thiz.getClass().getName());
-    Method m = null;
-    FileOutputStream res = null;
-    try {
-        //call the original method, this call is managed by ARTDroid
-        m = thiz.getClass().getMethod("openFileOutput",String.class, int.class);
-        res = (FileOutputStream) m.invoke(thiz,s,i);
-        return res;
-    } catch (Exception e) {
-		[...]	
-	}
-}
-```
-
-As demo, the DEX file "examples/classes.dex" defines three hooks against **getDeviceId** , **openFileOutput** , **sendTextMessage** Android API's methods.
-Creating and adding new _path method_ requires the following steps:
-
-1. write your code in Java, you can use any Android API's methods as "normal"
-2. create a DEX file and push it to "/data/local/tmp/dex/target.dex" directory. Please, remember to delete the old DEX file (if any) from "/data/local/tmp/dex/opt"
-
-
-ALL DONE!! happy hooking!
 
 
 ## How to run the demo

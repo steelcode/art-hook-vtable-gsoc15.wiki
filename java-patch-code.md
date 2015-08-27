@@ -1,0 +1,45 @@
+The following snippet code define two _patch method_ for two hooked methods. The new method's first arguments must be an Object type (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch method_ using the Java reflection. (ARTDroid hooks all Java reflection calls, for tech details refer to the blog post)
+
+```
+//called when the target application call getDeviceId API's method
+public static String getDeviceId(Object thiz) {
+    String imeistring = "";
+    Log.d(TAG, "FAKE GETDEVICEID !!");
+    Log.d(TAG, "obj =: " + thiz.toString() + thiz.getClass().getName());
+    Method m = null;
+    try {       
+        //call the original method, this call is managed by ARTDroid
+        m = thiz.getClass().getMethod("getDeviceId", null);
+        imeistring = (String) m.invoke(thiz, null);
+        return imeistring + "!!!w00t!!!!";
+    } catch (Exception e) {
+        [...]
+    } 
+    
+}
+
+//called when the target application call openFileOutput API's method
+public  static FileOutputStream openFileOutput(Object thiz, String s, int i) {
+    Log.d(TAG, "FAKE OPEN FILE OUTPUT name : " + s + " mode: " + i);
+    Log.d(TAG, "obj =: " + thiz.toString() + thiz.getClass().getName());
+    Method m = null;
+    FileOutputStream res = null;
+    try {
+        //call the original method, this call is managed by ARTDroid
+        m = thiz.getClass().getMethod("openFileOutput",String.class, int.class);
+        res = (FileOutputStream) m.invoke(thiz,s,i);
+        return res;
+    } catch (Exception e) {
+		[...]	
+	}
+}
+```
+
+As demo, the DEX file "examples/classes.dex" defines three hooks against **getDeviceId** , **openFileOutput** , **sendTextMessage** Android API's methods.
+Creating and adding new _path method_ requires the following steps:
+
+1. write your code in Java, you can use any Android API's methods as "normal"
+2. create a DEX file and push it to "/data/local/tmp/dex/target.dex" directory. Please, remember to delete the old DEX file (if any) from "/data/local/tmp/dex/opt"
+
+
+ALL DONE!! happy hooking!
