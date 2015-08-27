@@ -117,7 +117,7 @@ sh init.sh  #this must be runned only one time per device/emu
 chown USER:USER dex/opt
 ```
 
-if you have all the files in the right place, the /data/local/tmp dir will look like the following:
+if all the files are in the right place, the /data/local/tmp dir will look like the following:
 
 ```
 root@serranoltexx:/data/local/tmp # ls -lR
