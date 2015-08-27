@@ -2,7 +2,6 @@ This project is developed under the [GSoC program](https://www.google-melange.co
 
 ### ARTDroid: Simple and easy to use library to intercept virtual-method calls under the Android ART runtime.  
 
-ARTDroid supports both Android emulator and physical devices.
 
 ART is the new Android application runtime. It is based on Ahead-of-time compilation instead of Just-in-Time used by Dalvik Virtual Machine. 
 From the Android version 4.4.4 users can switch to ART runtime, from the lollipop version it is the default runtime.
@@ -12,7 +11,7 @@ Android applications running on ART are compiled into native code at the install
 This project aims to implement an old technique (vtable hijacking) against ART. Hijacking ART vtable's pointers permits to detour any virtual-methods calls to our code (_patch method_). 
 At the following [page](https://steelcode.github.io) you can find more technical information about how the vtable is used by the ART runtime.
 
-ARTDroid doesn't require both Application's code and Android system's code modifications, only the root privilege.
+ARTDroid doesn't require both Application's code and Android system's code modifications, only the root privilege and  supports both Android emulator and physical devices.
 
 ARTDroid uses [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner, included as git-submodule.
 
