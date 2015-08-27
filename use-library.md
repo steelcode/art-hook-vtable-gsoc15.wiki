@@ -32,7 +32,7 @@ static WrapMethodsToHook methodsToHook[] = {
 ```
 
 
-For instance, if you have defined your _patch method_ inside the Java class "MyhookClass" inside the package "org.example", and you want to hook the "getDeviceId" API's method,
+For instance, if you have defined your _patch method_ inside the Java class "MyhookClass" defined in the package "org.example", and you want to hook the "getDeviceId" API's method,
 your configuration will be like the following:
 
 
@@ -45,9 +45,11 @@ static WrapMethodsToHook methodsToHook[] = {
     {"android/telephony/TelephonyManager","getDeviceId","()Ljava/lang/String;",
         MYHOOKCLASS, "getDeviceId", "(**Ljava/lang/Object;**)Ljava/lang/String;"},
     
+    /* another hook */
     {MYPCKNAME, MYMETHOD, MYSIGNATURE,
         MYHOOKCLASS, MYPATCHMETHOD, MYPATCHSIGNATURE },
     
+    /* another hook */
     {MYPCKNAME, MYMETHOD, MYSIGNATURE,
     	MYHOOKCLASS, MYPATCHMETHOD, MYPATCHSIGNATURE },
     [...]
