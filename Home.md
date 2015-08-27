@@ -138,7 +138,7 @@ drwxrwxrwx USER     USER              2015-08-18 13:20 opt
 ```
 
 
-to injecting the shared library into the target process using hijack tool, run the following script: 
+For injecting the shared library into the target process using hijack tool, run the following script: 
 
 ```
 sh runhijack.sh -h
