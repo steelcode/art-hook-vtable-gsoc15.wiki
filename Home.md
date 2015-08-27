@@ -9,11 +9,10 @@ From the Android version 4.4.4 users can switch to ART runtime, from the lollipo
 
 Android applications running on ART are compiled into native code at the installation time. "dex2oat" binary is used to convert the DEX file into an OAT file (the new file format used by ART). The new OAT file is saved under the *dalvik-cache* directory and it will be loaded as a dynamic object.
   
-This project aims to implement an old technique (vtable hijacking) against the new Android runtime ART. Hijacking ART vtable's pointers permits to detour any virtual-methods calls to our code. 
-The ART vtable is used to lookup a virtual-method in order to implement things like Java polymorphism.  
-At the following [page](https://steelcode.github.io) you can find more technical information about how the vtable is used inside the ART runtime.
+This project aims to implement an old technique (vtable hijacking) against ART. Hijacking ART vtable's pointers permits to detour any virtual-methods calls to our code. 
+At the following [page](https://steelcode.github.io) you can find more technical information about how the vtable is used by the ART runtime.
 
-ARTDroid doesn't require both Application's code and Android system's code modifications, only root privilege.
+ARTDroid doesn't require both Application's code and Android system's code modifications, only the root privilege.
 
 ARTDroid uses [ADBI](https://github.com/crmulliner/adbi) project by Collin Mulliner, included as git-submodule.
 
@@ -39,18 +38,19 @@ All the info you need to know to run ARTDroid are described in the [[getting sta
 ### libarthook
 
 The library provides the hooking functionality, it is compiled as a static library (libarthook.a). You need to link to it and compile your code as a shared library.
-The shared library must be injected inside the target process using the "hijack" tool. In "examples/arthook_demo" directory there is a demo to show how the library works.
+The shared library must be injected inside the target process using the "hijack" tool. 
 
+In "examples/arthook_demo" directory there is a demo to show how the library works.
 
-In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch code_). The library permits to define the _patch code_ using the Java programming language, it will be loaded (using the system class loader) at runtime using a DEX file.  
+In order to detour a virtual-method call, we need to define the (address of) alternative method to call (the _patch method_). The library permits to write the _patch method_ using the Java programming language, it will be loaded (using DexClassLoader) at runtime as a DEX file.  
 
 Howto use the library at [[use library]] page.
 
 ### java patch code
 
-Users can write own _patch code_ in Java language, defining the code to be executed when a call to the target method is trapped. The _patch code_ will be loaded at runtime using a DexClassLoader.
+Users can write own _patch method_ in Java language, defining the code to be executed when a call to the target method is trapped. The _patch method_ will be loaded at runtime using a DexClassLoader.
 
-The following snippet code define two _patch code_ for two hooked methods. The new method's first arguments must be an Object type (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch code_ using the Java reflection. (ARTDroid hooks all Java reflection calls, for tech details refer to the blog post)
+The following snippet code define two _patch method_ for two hooked methods. The new method's first arguments must be an Object type (it represent the reference to the **this** Object) followed by the original method's arguments. ARTDroid permits to call the original method implementation from the _patch method_ using the Java reflection. (ARTDroid hooks all Java reflection calls, for tech details refer to the blog post)
 
 ```
 //called when the target application call getDeviceId API's method
@@ -88,6 +88,14 @@ public  static FileOutputStream openFileOutput(Object thiz, String s, int i) {
 ```
 
 As demo, the DEX file "examples/classes.dex" defines three hooks against **getDeviceId** , **openFileOutput** , **sendTextMessage** Android API's methods.
+Creating and adding new _path method_ requires the following steps:
+
+1. write your code in Java, you can use any Android API's methods as "normal"
+2. create a DEX file and push it to "/data/local/tmp/dex/target.dex" directory. Please, remember to delete the old DEX file (if any) from "/data/local/tmp/dex/opt"
+
+
+ALL DONE!! happy hooking!
+
 
 ## How to use
 
@@ -121,7 +129,7 @@ If you want to compile the project manually, please look at the build/clean scri
 
 ++ push patch code ++
 
-Use "push_patch_code.sh" script to push the _patch code_ to the device/emu.  It takes the _patch code_ as DEX or APK file format.
+Use "push_patch_code.sh" script to push the _patch method_ to the device/emu.  It takes the _patch method_ as DEX or APK file format.
 
 ++ prepare envinronment  ++
 

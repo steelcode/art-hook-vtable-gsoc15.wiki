@@ -10,5 +10,5 @@
 
 * adbd on the device/emu must run as root user (run command: "adb root")
 
-* busybox
+* busybox installed on emu/device
 
