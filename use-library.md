@@ -1,5 +1,7 @@
 ## How to use the library
 
+*please first define your _patch methods_, refer to [[java patch code]] page*
+
 An example of how to use the library is included  in  "examples/arthook_demo/jni/"
 
 Users can change this file to create new hooks, as said before ARTDroid is composed by two components (native and Java). Hooks must be registered in the native component and implemented as Java code (the _patch method_).
@@ -14,11 +16,11 @@ Users can change this file to create new hooks, as said before ARTDroid is compo
 
 Suppose the following (note the JNI type signatures is used) :
 
-- MYMETHOD : the target method name (i.e: GetDeviceid) 
-- MYSIGNATURE : the method's signature (i.e: ()Ljava/lang/String; )
-- MYPCKNAME : MYCLASS' packagename (i.e:  android/telephony/TelephonyManager )
+- MYMETHOD : the target method name (i.e: "GetDeviceid" ) 
+- MYSIGNATURE : the method's signature (i.e: "()Ljava/lang/String;"" )
+- MYPCKNAME : MYCLASS' packagename (i.e:  "android/telephony/TelephonyManager" )
 - MYPATCHMETHOD : patch method name = MYMETHOD
-- MYPATCHSIGNATURE : patch method's signature with the Object extra argument (i.e: (**Ljava/lang/Object;**)Ljava/lang/String; )
+- MYPATCHSIGNATURE : patch method's signature with the Object type as extra argument (i.e: "(**Ljava/lang/Object;**)Ljava/lang/String;" )
 
 add the following element to the "methodsToHook" array to define this hook in the native component
 
