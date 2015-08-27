@@ -4,13 +4,13 @@ An example of how to use the library included in ARTDroid in  "examples/arthook_
 
 Users can change this file to create new hooks, as said before ARTDroid is composed by two components (native and Java). Hooks must be registered inside the native component and implemented as Java code (the _patch method_).
 
-1 change the *MYHOOKCLASS* value from "arthook_demo.h" with the name of your Class which contains the _patc'h methods_
+1.  change the *MYHOOKCLASS* value from "arthook_demo.h" with the name of your Class which contains the _patc'h methods_
 
 ```
 #define MYHOOKCLASS "org/sid/arthookbridge/HookCls"
 ```
 
-2 Open *arthook_demo.c* and add the methods you want to hook into the "methodsToHook" array, following the structure below: 
+2.  Open *arthook_demo.c* and add the methods you want to hook into the "methodsToHook" array, following the structure below: 
 
 ```
 static WrapMethodsToHook methodsToHook[] = {
